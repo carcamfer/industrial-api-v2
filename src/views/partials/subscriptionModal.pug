@@ -1,0 +1,63 @@
+//- Modal de suscripción ISO 9001: catálogo → (login Logto) → empresa → Stripe.
+//- La lógica vive en /public/iso-subscription.js.
+script#sub-config(type="application/json")!= subscriptionJson
+
+.sub-modal#sub-modal(role="dialog" aria-modal="true" aria-labelledby="sub-modal-title" hidden)
+  .sub-modal-backdrop(data-close)
+  .sub-modal-panel
+    header.sub-modal-head
+      div
+        span.sub-kicker ISO 9001 · Gestión de Calidad
+        h2#sub-modal-title Elige tus herramientas
+      button.sub-close(type="button" data-close aria-label="Cerrar") ×
+
+    //- Paso 1: catálogo
+    section.sub-step#sub-step-catalog
+      p.sub-lead Selecciona una o varias herramientas. Cada una se activa en su propio subdominio.
+      .sub-toolbar
+        button.btn.btn-ghost.btn-sm#sub-select-all(type="button") Seleccionar todas
+        button.btn.btn-ghost.btn-sm#sub-clear(type="button") Limpiar
+      .sub-grid
+        each t in tools
+          label.sub-tool(for='tool-' + t.key)
+            input.sub-tool-check(type="checkbox" id='tool-' + t.key name="tools" value=t.key)
+            span.sub-tool-box(aria-hidden="true")
+            span.sub-tool-body
+              span.sub-tool-head
+                span.sub-tool-title= t.title
+                span.sub-tool-clause= t.clause
+              span.sub-tool-desc= t.description
+              span.sub-tool-domain= t.subdomain
+
+    //- Paso intermedio: verificando sesión / cargando
+    section.sub-step#sub-step-loading(hidden)
+      .sub-center
+        .sub-spinner
+        p#sub-loading-text Verificando tu sesión…
+
+    //- Paso 2: empresa
+    section.sub-step#sub-step-org(hidden)
+      p.sub-lead#sub-org-greeting
+      form#sub-org-form(novalidate)
+        //- Caso A: sin organización
+        .sub-field#sub-org-new(hidden)
+          label(for="sub-org-name") Nombre de tu Empresa / Organización
+          input#sub-org-name(type="text" maxlength="120" autocomplete="organization" placeholder="Ej. Manufacturas del Norte S.A. de C.V.")
+        //- Caso B: una o varias organizaciones
+        fieldset.sub-field#sub-org-existing(hidden)
+          legend Selecciona tu empresa
+          .sub-org-list#sub-org-list
+        .sub-summary#sub-summary
+        p.sub-error#sub-error(role="alert" hidden)
+        .sub-actions
+          button.btn.btn-ghost#sub-back(type="button") ← Cambiar herramientas
+          button.btn.btn-accent#sub-pay(type="submit") Ir a pagar
+
+    //- Barra inferior flotante (solo en el paso 1)
+    footer.sub-bar#sub-bar
+      span.sub-count
+        strong#sub-count 0
+        |  herramientas seleccionadas
+      button.btn.btn-primary#sub-continue(type="button" disabled) Continuar con la suscripción
+
+script(type="module" src="/public/iso-subscription.js")

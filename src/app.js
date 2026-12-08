@@ -10,6 +10,7 @@ import auditRouter from './routes/auditRoutes.js';
 import isoLandingRouter from './routes/isoLandingRoutes.js';
 import chatRouter from './routes/chatRoutes.js';
 import agentesRouter from './routes/agentesRoutes.js';
+import { ISO9001_TOOLS, toInlineJson } from './data/subscriptionTools.js';
 
 const app = express();
 
@@ -42,6 +43,9 @@ app.get('/servicios-software/presentacion', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/presentacion_industrial.html'));
 });
 app.use('/agentes', agentesRouter);
+app.get('/suscripcion-exitosa', (req, res) => {
+  res.render('suscripcionExitosa', { toolsJson: toInlineJson(ISO9001_TOOLS) });
+});
 
 app.use((err, req, res, next) => {
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {

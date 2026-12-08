@@ -74,15 +74,18 @@ block content
       span(data-es="Normas ISO Integradas" data-en="Integrated ISO Standards") Normas ISO Integradas
 
     .features-grid(style="margin-top:0")
-      .feature-card
+      button.feature-card.iso-card-active#btn-iso9001(type="button" aria-haspopup="dialog" aria-controls="sub-modal")
+        span.iso-badge.iso-badge-live(data-es="Disponible · 16 herramientas" data-en="Available · 16 tools") Disponible · 16 herramientas
         .feature-icon.feature-icon-green
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green-light)" stroke-width="2")
             path(d="M9 11l3 3L22 4")
             path(d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11")
         .feature-title(data-es="ISO 9001 — Gestión de Calidad" data-en="ISO 9001 — Quality Management") ISO 9001 — Gestión de Calidad
         p.feature-desc(style="font-size:.82rem" data-es="Monitoreo de cláusulas de calidad: control de procesos, gestión de no conformidades, acciones correctivas y mejora continua." data-en="Quality clause monitoring: process control, non-conformity management, corrective actions and continuous improvement.") Monitoreo de cláusulas de calidad: control de procesos, gestión de no conformidades, acciones correctivas y mejora continua.
+        span.iso-card-cta(data-es="Elegir herramientas →" data-en="Choose tools →") Elegir herramientas →
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon.feature-icon-purple
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary-light)" stroke-width="2")
             rect(x="3" y="11" width="18" height="11" rx="2" ry="2")
@@ -90,7 +93,8 @@ block content
         .feature-title(data-es="ISO 27001 — Seguridad de la Información" data-en="ISO 27001 — Information Security") ISO 27001 — Seguridad de la Información
         p.feature-desc(style="font-size:.82rem" data-es="Cumplimiento de controles de seguridad: gestión de accesos, respuesta a incidentes, continuidad del negocio y evaluación de riesgos." data-en="Security control compliance: access management, incident response, business continuity and risk assessment.") Cumplimiento de controles de seguridad: gestión de accesos, respuesta a incidentes, continuidad del negocio y evaluación de riesgos.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(245,158,11,.12)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="2")
             path(d="M12 2L2 7l10 5 10-5-10-5z")
@@ -99,21 +103,24 @@ block content
         .feature-title(data-es="ISO 55001 — Gestión de Activos" data-en="ISO 55001 — Asset Management") ISO 55001 — Gestión de Activos
         p.feature-desc(style="font-size:.82rem" data-es="Ciclo de vida de activos industriales: adquisición, operación, mantenimiento y disposición con trazabilidad completa." data-en="Industrial asset lifecycle: acquisition, operation, maintenance and disposal with full traceability.") Ciclo de vida de activos industriales: adquisición, operación, mantenimiento y disposición con trazabilidad completa.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(34,211,238,.1)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2")
             path(d="M13 2L3 14h9l-1 8 10-12h-9l1-8z")
         .feature-title(data-es="ISO 50001 — Gestión de Energía" data-en="ISO 50001 — Energy Management") ISO 50001 — Gestión de Energía
         p.feature-desc(style="font-size:.82rem" data-es="Monitoreo de consumo energético, KPIs de eficiencia, líneas base y planes de ahorro alineados a auditorías energéticas." data-en="Energy consumption monitoring, efficiency KPIs, baselines and savings plans aligned to energy audits.") Monitoreo de consumo energético, KPIs de eficiencia, líneas base y planes de ahorro alineados a auditorías energéticas.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(37,99,235,.15)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2")
             path(d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z")
         .feature-title(data-es="ISO 22301 — Continuidad del Negocio" data-en="ISO 22301 — Business Continuity") ISO 22301 — Continuidad del Negocio
         p.feature-desc(style="font-size:.82rem" data-es="Gestión de incidentes críticos, planes de continuidad, simulacros y recuperación ante interrupciones operativas." data-en="Critical incident management, continuity plans, drills and recovery from operational disruptions.") Gestión de incidentes críticos, planes de continuidad, simulacros y recuperación ante interrupciones operativas.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(248,113,113,.12)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2")
             path(d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z")
@@ -121,7 +128,8 @@ block content
         .feature-title(data-es="ISO 45001 — Seguridad y Salud en el Trabajo" data-en="ISO 45001 — Occupational Health & Safety") ISO 45001 — Seguridad y Salud en el Trabajo
         p.feature-desc(style="font-size:.82rem" data-es="Identificación de peligros, evaluación de riesgos laborales, incidentes y mejora continua del entorno de trabajo seguro." data-en="Hazard identification, occupational risk assessment, incidents and continuous improvement of a safe work environment.") Identificación de peligros, evaluación de riesgos laborales, incidentes y mejora continua del entorno de trabajo seguro.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(16,185,129,.1)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2")
             circle(cx="12" cy="12" r="10")
@@ -129,7 +137,8 @@ block content
         .feature-title(data-es="ISO 14001 — Gestión Ambiental" data-en="ISO 14001 — Environmental Management") ISO 14001 — Gestión Ambiental
         p.feature-desc(style="font-size:.82rem" data-es="Monitoreo de aspectos ambientales, residuos, emisiones y cumplimiento regulatorio con reportes automáticos de desempeño." data-en="Environmental aspects monitoring, waste, emissions and regulatory compliance with automatic performance reports.") Monitoreo de aspectos ambientales, residuos, emisiones y cumplimiento regulatorio con reportes automáticos de desempeño.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(249,115,22,.12)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2")
             path(d="M9 11l3 3L22 4")
@@ -138,7 +147,8 @@ block content
         .feature-title(data-es="IATF 16949 — Calidad Automotriz" data-en="IATF 16949 — Automotive Quality") IATF 16949 — Calidad Automotriz
         p.feature-desc(style="font-size:.82rem" data-es="Control estadístico de proceso (SPC), Cpk/Ppk, plan de control y gestión de no conformidades para proveedores Tier 1/2 de la industria automotriz." data-en="Statistical process control (SPC), Cpk/Ppk, control plan and non-conformance management for Tier 1/2 automotive suppliers.") Control estadístico de proceso (SPC), Cpk/Ppk, plan de control y gestión de no conformidades para proveedores Tier 1/2 de la industria automotriz.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(139,92,246,.12)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2")
             path(d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z")
@@ -147,7 +157,8 @@ block content
         .feature-title(data-es="IEC 61511 — Seguridad Funcional (SIL)" data-en="IEC 61511 — Functional Safety (SIL)") IEC 61511 — Seguridad Funcional (SIL)
         p.feature-desc(style="font-size:.82rem" data-es="Sistemas instrumentados de seguridad (SIS), niveles de integridad SIL 1-4, gestión del ciclo de vida de seguridad y operación de lazos de control críticos." data-en="Safety Instrumented Systems (SIS), SIL 1-4 integrity levels, safety lifecycle management and critical control loop operation.") Sistemas instrumentados de seguridad (SIS), niveles de integridad SIL 1-4, gestión del ciclo de vida de seguridad y operación de lazos de control críticos.
 
-      .feature-card
+      .feature-card.is-soon(aria-disabled="true")
+        span.iso-badge(data-es="Próximamente" data-en="Coming soon") Próximamente
         .feature-icon(style="background:rgba(6,182,212,.1)")
           svg(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2")
             rect(x="1" y="3" width="15" height="13" rx="2")
@@ -156,6 +167,9 @@ block content
             circle(cx="18.5" cy="18.5" r="2.5")
         .feature-title(data-es="ISO 28000 — Seguridad en Cadena de Suministro" data-en="ISO 28000 — Supply Chain Security") ISO 28000 — Seguridad en Cadena de Suministro
         p.feature-desc(style="font-size:.82rem" data-es="Gestión de riesgos logísticos, trazabilidad de envíos, scorecard de proveedores e incidentes de seguridad en la cadena de suministro." data-en="Logistics risk management, shipment traceability, supplier scorecard and supply chain security incidents.") Gestión de riesgos logísticos, trazabilidad de envíos, scorecard de proveedores e incidentes de seguridad en la cadena de suministro.
+
+
+    include partials/subscriptionModal
 
   script.
     (function() {
