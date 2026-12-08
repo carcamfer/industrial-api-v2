@@ -1,0 +1,60 @@
+extends layout
+
+block content
+  - pageTitle = 'Suscripción exitosa'
+  - currentPage = 'iso-landing'
+
+  main.success-wrap
+    .success-card
+      .success-icon(aria-hidden="true")
+        svg(width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--green-light)" stroke-width="2.5")
+          path(d="M20 6L9 17l-5-5")
+      h1 ¡Pago confirmado!
+      p.success-lead Tu suscripción quedó activa. Ya puedes entrar a tus herramientas con la misma cuenta con la que iniciaste sesión.
+
+      .success-tools#success-tools
+      p.success-empty#success-empty(hidden)
+        | Recibirás por correo los accesos a tus herramientas. También puedes volver al
+        |
+        a(href="/integracion-iso") catálogo ISO 9001
+        | .
+
+      a.btn.btn-ghost(href="/integracion-iso") ← Volver al Simulador Auditoría ISO
+
+  script#success-config(type="application/json")!= toolsJson
+  script.
+    (function () {
+      var catalog = JSON.parse(document.getElementById('success-config').textContent);
+      var byKey = {};
+      catalog.forEach(function (t) { byKey[t.key] = t; });
+
+      // Prioridad: ?tools=cpa,tpp (si API Central lo agrega al success_url) → localStorage.
+      var keys = [];
+      var q = new URLSearchParams(window.location.search).get('tools');
+      if (q) keys = q.split(',');
+      else {
+        try { keys = JSON.parse(localStorage.getItem('orcalabs_checkout_tools') || '[]'); } catch (e) { keys = []; }
+      }
+      keys = keys.map(function (k) { return String(k).trim(); }).filter(function (k, i, a) { return byKey[k] && a.indexOf(k) === i; });
+
+      localStorage.removeItem('orcalabs_checkout_tools');
+      localStorage.removeItem('orcalabs_selected_tools');
+      localStorage.removeItem('orcalabs_checkout_pending');
+
+      var box = document.getElementById('success-tools');
+      if (!keys.length) { document.getElementById('success-empty').hidden = false; return; }
+
+      keys.forEach(function (k) {
+        var t = byKey[k];
+        var a = document.createElement('a');
+        a.className = 'success-tool';
+        a.href = 'https://' + t.subdomain;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        var title = document.createElement('strong'); title.textContent = t.title;
+        var clause = document.createElement('span'); clause.className = 'sub-tool-clause'; clause.textContent = t.clause;
+        var dom = document.createElement('span'); dom.className = 'sub-tool-domain'; dom.textContent = t.subdomain + ' ↗';
+        a.append(title, clause, dom);
+        box.append(a);
+      });
+    })();
